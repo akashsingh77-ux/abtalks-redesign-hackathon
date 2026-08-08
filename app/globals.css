@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Theme tokens — three modes, selected via [data-theme] on <html>:
+  light | dark | oled. Values are "R G B" channel triplets so Tailwind's
+  <alpha-value> opacity modifiers keep working (e.g. bg-accent/10).
+  Kept intentionally restrained: warm off-white for light, zinc-950 for
+  dark, true black for OLED — emerald + orange stay the fixed accents.
+*/
+
+[data-theme="light"] {
+  --background: 250 249 246;
+  --surface: 255 255 255;
+  --surface-muted: 243 242 237;
+  --surface-hover: 236 235 229;
+  --border: 228 226 219;
+  --border-strong: 210 208 199;
+  --foreground: 24 24 27;
+  --muted: 96 96 102;
+
+  --accent: 5 150 105;
+  --accent-hover: 4 120 87;
+  --accent-foreground: 255 255 255;
+  --accent-soft: 5 150 105;
+
+  --streak: 194 65 12;
+  --streak-hover: 154 52 18;
+  --streak-soft: 234 88 12;
+
+  --danger: 220 38 38;
+  --danger-soft: 220 38 38;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --background: 9 9 11;
+  --surface: 24 24 27;
+  --surface-muted: 39 39 42;
+  --surface-hover: 49 49 53;
+  --border: 39 39 42;
+  --border-strong: 63 63 70;
+  --foreground: 250 250 250;
+  --muted: 161 161 170;
+
+  --accent: 16 185 129;
+  --accent-hover: 52 211 153;
+  --accent-foreground: 9 9 11;
+  --accent-soft: 16 185 129;
+
+  --streak: 249 115 22;
+  --streak-hover: 251 146 60;
+  --streak-soft: 249 115 22;
+
+  --danger: 248 113 113;
+  --danger-soft: 248 113 113;
+
+  color-scheme: dark;
+}
+
+[data-theme="oled"] {
+  --background: 0 0 0;
+  --surface: 10 10 11;
+  --surface-muted: 22 22 24;
+  --surface-hover: 32 32 35;
+  --border: 32 32 35;
+  --border-strong: 52 52 56;
+  --foreground: 250 250 250;
+  --muted: 150 150 158;
+
+  --accent: 16 185 129;
+  --accent-hover: 52 211 153;
+  --accent-foreground: 0 0 0;
+  --accent-soft: 16 185 129;
+
+  --streak: 249 115 22;
+  --streak-hover: 251 146 60;
+  --streak-soft: 249 115 22;
+
+  --danger: 248 113 113;
+  --danger-soft: 248 113 113;
+
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  ::selection {
+    @apply bg-accent/25 text-foreground;
+  }
+}
+
+@layer components {
+  .tap-target {
+    @apply min-h-[44px] flex items-center justify-center;
+  }
+
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  .card {
+    @apply bg-surface border border-border rounded-2xl;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
